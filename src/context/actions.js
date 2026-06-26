@@ -1,15 +1,17 @@
 import { types, directions } from './reducers'
 import { generateFoodPosition, checkDirection } from '../utilities/snake'
 
+// Keyboard arrow keyCodes + Teachable Machine class names.
+// The arrow* values MUST match your trained class labels exactly (case-sensitive).
 const keys = {
 	LEFT: 37,
 	UP: 38,
 	RIGHT: 39,
 	DOWN: 40,
-	arrowUp: 0,
-	arrowRight: 1,
-	arrowDown: 2,
-	arrowLeft: 3,
+	arrowUp: 'Class 1',
+	arrowRight: 'Class 2',
+	arrowDown: 'Class 3',
+	arrowLeft: 'Class 4',
 }
 
 export const useActions = (state, dispatch) => {

@@ -1,7 +1,10 @@
 const staticStore = {}
 
+// Trained with Teachable Machine (Image Project), exported as TensorFlow.js
+// and placed in `public/model/`. See public/model/README.md.
 staticStore.model = {
-	checkPoint: 'https://storage.googleapis.com/tm-pro-a6966.appspot.com/vince-arrows/model.json'
+	modelURL: process.env.PUBLIC_URL + '/model/model.json',
+	metadataURL: process.env.PUBLIC_URL + '/model/metadata.json'
 }
 
 export default staticStore

@@ -7,22 +7,44 @@ import loadVideo from '../../utilities/camera'
 import staticStore from '../../context/staticStore'
 import { isInFrame } from '../../utilities/snake'
 
+// Maps the model's class names to a readable direction for console logging.
+const directionLabels = {
+	'Class 1': 'UP ↑',
+	'Class 2': 'RIGHT →',
+	'Class 3': 'DOWN ↓',
+	'Class 4': 'LEFT ←'
+}
+
 function GameBoard () {
 	const { actions } = useContext(StoreContext)
 
-	const tm = window.tm
+	const tmImage = window.tmImage
 	const [userWebCam, setUserWebCam] = useState(null)
 	const [model, setModel] = useState(null)
 
 	async function loadModel() {
-		const loadedModel = await tm.mobilenet.load(staticStore.model.checkPoint)
-		setModel(loadedModel)
+		try {
+			const { modelURL, metadataURL } = staticStore.model
+			const loadedModel = await tmImage.load(modelURL, metadataURL)
+			setModel(loadedModel)
+		} catch (err) {
+			console.warn('Teachable Machine model failed to load. Add your trained model to public/model/. See public/model/README.md.', err)
+		}
 	}
 
 	async function predictVideo(image) {
 		if (model) {
-			const prediction = await model.predict(image, 4)
-			const predictType = prediction[0].className
+			// @teachablemachine/image returns one { className, probability } per
+			// class, in class order (not sorted) — pick the most confident.
+			const predictions = await model.predict(image)
+			const topPrediction = predictions.reduce((best, current) =>
+				current.probability > best.probability ? current : best
+			)
+			const predictType = topPrediction.className
+
+			const direction = directionLabels[predictType] || predictType
+			const confidence = (topPrediction.probability * 100).toFixed(1)
+			console.log(`🐍 ${direction}  (${confidence}%)`, predictType)
 
 			if (isInFrame) actions.updateSnakePosition({ predictType })
 

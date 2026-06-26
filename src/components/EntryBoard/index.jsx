@@ -3,8 +3,6 @@ import { StoreContext } from '../../context/StoreContext'
 import { types } from '../../context/reducers'
 import './EntryBoard.scss'
 
-import InfoBoard from '../InfoBoard'
-
 function EntryBoard () {
 
 	const { dispatch } = useContext(StoreContext)
@@ -29,9 +27,6 @@ function EntryBoard () {
 				<div className="left-side__btm">
 					<button className="start-btn" onClick={startGame}>START</button>
 				</div>
-			</div>
-			<div className="right-side">
-				<InfoBoard/>
 			</div>
 		</div>
 	)
